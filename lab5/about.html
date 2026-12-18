@@ -9,24 +9,24 @@
     <link rel="stylesheet" href="./css/main.css">
 </head>
 <body>
-<header>
-    <p><strong>Каталог музичних альбомів</strong></p>
-    <p>Автор: Крячко Артем Костянтинович, група ІН-41/2</p>
-    <nav aria-label="Основна навігація">
-        <ul>
-            <li><a href="./index.html">Каталог</a></li>
-            <li><a href="./about.html" aria-current="page">Про проєкт</a></li>
+<header class="site-header">
+    <p class="site-header__title"><strong>Каталог музичних альбомів</strong></p>
+    <p class="site-header__author">Автор: Крячко Артем Костянтинович, група ІН-41/2</p>
+    <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link" href="./index.html">Каталог</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="./about.html" aria-current="page">Про проєкт</a></li>
         </ul>
     </nav>
 </header>
 
 <main>
     <h1>Про проєкт</h1>
-    <p>
+    <p class="u-measure">
         <strong>Каталог музичних альбомів</strong> - це навчальний вебзастосунок, що розробляється в межах дисципліни «Клієнтські технології вебпрограмування» (СумДУ). На поточному етапі реалізовано багатосторінкову семантичну розмітку HTML5 без використання каскадних таблиць стилів.
     </p>
 
-    <section id="how-to-use">
+    <section class="prose" id="how-to-use">
         <h2>Як користуватися каталогом</h2>
         <ol>
             <li>Перейдіть на головну сторінку «Каталог» за допомогою основного меню навігації.</li>
@@ -37,7 +37,7 @@
         </ol>
     </section>
 
-    <section id="roadmap">
+    <section class="prose" id="roadmap">
         <h2>Можливості, що з'являться в наступних роботах</h2>
         <ul>
             <li>Візуальне оформлення інтерфейсу за допомогою каскадних таблиць стилів (CSS Flexbox та Grid).</li>
@@ -48,7 +48,7 @@
         </ul>
     </section>
 
-    <section id="audio-demo">
+    <section class="prose" id="audio-demo">
         <h2>Аудіодемонстрація</h2>
         <p>Прослухайте короткий тестовий аудіофрагмент із підтримкою субтитрів у форматі WebVTT:</p>
         <audio controls preload="metadata">
@@ -61,16 +61,16 @@
 
     <section id="faq">
         <h2>Часті запитання</h2>
-        <details name="faq">
-            <summary>Чому на сторінках поки що немає кольорів та сітки карток?</summary>
+        <details class="faq-item" name="faq">
+            <summary class="faq-item__summary">Чому на сторінках поки що немає кольорів та сітки карток?</summary>
             <p>За умовами лабораторної роботи № 3 перевіряється виключно семантична структура, доступність та валідність чистого HTML5. Стилі CSS будуть підключені у наступній роботі.</p>
         </details>
-        <details name="faq">
-            <summary>Чому всі картки в каталозі ведуть на один і той самий альбом?</summary>
+        <details class="faq-item" name="faq">
+            <summary class="faq-item__summary">Чому всі картки в каталозі ведуть на один і той самий альбом?</summary>
             <p>На етапі статичної HTML-розмітки створено єдиний шаблон сторінки деталей для альбому Night Visions. Динамічна підстановка даних для кожного релізу буде реалізована після підключення JavaScript.</p>
         </details>
-        <details name="faq">
-            <summary>Які формати зображень та аудіо підтримує сайт?</summary>
+        <details class="faq-item" name="faq">
+            <summary class="faq-item__summary">Які формати зображень та аудіо підтримує сайт?</summary>
             <p>Для обкладинок використовується сучасний формат WebP із резервним завантаженням JPEG через елемент picture, а для аудіо - комбінація форматів OGG та MP3.</p>
         </details>
     </section>
@@ -85,7 +85,7 @@
     </section>
 </main>
 
-<footer>
+<footer class="site-footer">
     <p><a href="./admin.html">Адміністрування каталогу</a></p>
     <p>&copy; 2026 Крячко Артем Костянтинович (Група ІН-41/2). Усі права захищено.</p>
     <p>Зв'язок: <a href="mailto:artemkryachko2007@gmail.com">artemkryachko2007@gmail.com</a></p>
