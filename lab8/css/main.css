@@ -1268,6 +1268,27 @@
     padding-inline: var(--space-m);
     font-size: 0.9rem;
   }
+
+  .card__action[aria-pressed="true"] {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+  }
+
+  .card__action[aria-expanded="true"] {
+    border-color: var(--color-accent);
+    background-color: var(--color-surface-alt);
+  }
+
+  .site-header__favorites {
+    margin-block-end: 0;
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
 }
 
 /* --------------------------------------------------------------------------
