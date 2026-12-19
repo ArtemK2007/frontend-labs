@@ -1,7 +1,9 @@
+import { buildDetailsUrl, formatYear } from './format.js';
+
 export function createCard(item, template) {
   const fragment = template.content.cloneNode(true);
   const card = fragment.querySelector('.card');
-  const detailsUrl = `./details.html?id=${encodeURIComponent(item.id)}`;
+  const detailsUrl = buildDetailsUrl(item.id, document.baseURI);
   const descriptionId = `description-${item.id}`;
 
   card.dataset.id = item.id;
@@ -27,7 +29,7 @@ export function createCard(item, template) {
 
   const year = card.querySelector('.card__year');
   year.dateTime = item.releaseDate;
-  year.textContent = item.releaseDate.slice(0, 4);
+  year.textContent = formatYear(item.releaseDate);
 
   const tracks = card.querySelector('.card__tracks');
   tracks.value = String(item.trackCount);
