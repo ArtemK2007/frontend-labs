@@ -765,6 +765,107 @@
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
+
+  /* --- 2. Панель фільтрів і чипи жанрів --- */
+  .filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-m);
+  }
+
+  .filter-form__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    flex: 1 1 13rem;
+    min-inline-size: 0;
+  }
+
+  .filter-form__label {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .filter-form__input,
+  .filter-form .filter-form__select {
+    inline-size: 100%;
+    min-inline-size: 0;
+    margin-inline: 0;
+  }
+
+  .filter-form__fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    flex: 1 1 100%;
+    min-inline-size: 0;
+  }
+
+  .filter-form__legend {
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0;
+    margin-block-end: var(--space-s);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  .chip {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    max-inline-size: 100%;
+  }
+
+  .chip__input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .chip:hover {
+    background-color: var(--color-surface-alt);
+    border-color: var(--color-accent);
+  }
+
+  .chip:has(.chip__input:checked) {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-text);
+  }
+
+  .chip:has(.chip__input:checked):hover {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+  }
+
+  .chip:has(.chip__input:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .filter-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  .filter-form__actions .button {
+    margin-inline-end: 0;
+  }
 }
 
 /* --------------------------------------------------------------------------

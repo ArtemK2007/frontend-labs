@@ -30,15 +30,48 @@
     <section id="filters">
         <h2>Фільтрація та пошук</h2>
         <form class="filter-form" action="#" method="GET">
-            <label for="genre-select">Оберіть жанр:</label>
-            <select class="filter-form__select" id="genre-select" name="genre">
-                <option value="all">Усі жанри</option>
-                <option value="alt-rock">Альтернативний рок</option>
-                <option value="pop-rock">Поп-рок</option>
-                <option value="hip-hop">Хіп-хоп / Реп</option>
-                <option value="electronic">Електронна музика</option>
-            </select>
-            <button class="button button--primary" type="submit">Застосувати</button>
+            <div class="filter-form__group">
+                <label class="filter-form__label" for="filter-search">Пошук за назвою чи виконавцем</label>
+                <input class="form__field filter-form__input" id="filter-search" name="query" type="search" placeholder="Наприклад, Coldplay">
+            </div>
+            <div class="filter-form__group">
+                <label class="filter-form__label" for="filter-sort">Сортування</label>
+                <select class="filter-form__select" id="filter-sort" name="sort">
+                    <option value="default">За замовчуванням</option>
+                    <option value="year-desc">Спочатку новіші</option>
+                    <option value="year-asc">Спочатку старіші</option>
+                    <option value="tracks-desc">Більше треків</option>
+                    <option value="title-asc">За назвою (А–Я)</option>
+                </select>
+            </div>
+            <fieldset class="filter-form__fieldset">
+                <legend class="filter-form__legend">Оберіть жанр</legend>
+                <div class="chips">
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="genre" value="all" checked>
+                        <span>Усі жанри</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="genre" value="alt-rock">
+                        <span>Альтернативний рок</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="genre" value="pop-rock">
+                        <span>Поп-рок</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="genre" value="hip-hop">
+                        <span>Хіп-хоп / Реп</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="genre" value="electronic">
+                        <span>Електронна музика</span>
+                    </label>
+                </div>
+            </fieldset>
+            <div class="filter-form__actions">
+                <button class="button button--primary" type="submit">Застосувати</button>
+            </div>
         </form>
     </section>
 
