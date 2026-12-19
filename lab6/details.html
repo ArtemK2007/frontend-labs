@@ -37,28 +37,60 @@
 
     <h1>Night Visions</h1>
 
-    <nav aria-label="На цій сторінці">
+    <nav class="page-toc" aria-label="На цій сторінці">
         <ul class="page-toc__list">
-            <li class="page-toc__item"><a href="#description">Опис альбому</a></li>
             <li class="page-toc__item"><a href="#specs">Характеристики</a></li>
+            <li class="page-toc__item"><a href="#description">Опис альбому</a></li>
             <li class="page-toc__item"><a href="#tracklist">Трекліст</a></li>
             <li class="page-toc__item"><a href="#review-section">Залишити відгук</a></li>
         </ul>
     </nav>
 
-    <figure>
-        <picture>
-            <source type="image/webp" srcset="./assets/img/night-visions-800w.webp">
-            <img
-                    class="album-cover__img"
-                    src="./assets/img/night-visions-800w.jpg"
-                    alt="Офіційна обкладинка альбому Night Visions гурту Imagine Dragons"
-                    width="400"
-                    height="400"
-                    fetchpriority="high">
-        </picture>
-        <figcaption>Обкладинка дебютного студійного альбому Imagine Dragons - Night Visions (2012)</figcaption>
-    </figure>
+    <div class="album-hero">
+        <figure class="album-cover">
+            <picture>
+                <source type="image/webp" srcset="./assets/img/night-visions-800w.webp">
+                <img
+                        class="album-cover__img"
+                        src="./assets/img/night-visions-800w.jpg"
+                        alt="Офіційна обкладинка альбому Night Visions гурту Imagine Dragons"
+                        width="400"
+                        height="400"
+                        fetchpriority="high">
+            </picture>
+            <figcaption>Обкладинка дебютного студійного альбому Imagine Dragons - Night Visions (2012)</figcaption>
+        </figure>
+
+        <section class="album-specs" id="specs">
+            <h2>Характеристики релізу</h2>
+            <dl class="specs-list">
+                <div class="specs-list__row">
+                    <dt>Виконавець</dt>
+                    <dd>Imagine Dragons</dd>
+                </div>
+                <div class="specs-list__row">
+                    <dt>Жанр (категорія)</dt>
+                    <dd>Альтернативний рок</dd>
+                </div>
+                <div class="specs-list__row">
+                    <dt>Дата виходу</dt>
+                    <dd><time datetime="2012-09-04">4 вересня 2012 року</time></dd>
+                </div>
+                <div class="specs-list__row">
+                    <dt>Кількість треків</dt>
+                    <dd><data value="11">11 композицій</data></dd>
+                </div>
+                <div class="specs-list__row">
+                    <dt>Загальна тривалість</dt>
+                    <dd><time datetime="PT43M33S">43 хв 33 с</time></dd>
+                </div>
+                <div class="specs-list__row">
+                    <dt>Статус у колекції</dt>
+                    <dd>Прослухано повністю (улюблений реліз)</dd>
+                </div>
+            </dl>
+        </section>
+    </div>
 
     <section class="prose" id="description">
         <h2>Опис альбому</h2>
@@ -73,31 +105,9 @@
         </blockquote>
     </section>
 
-    <section id="specs">
-        <h2>Характеристики релізу</h2>
-        <dl class="specs-list">
-            <dt>Виконавець</dt>
-            <dd>Imagine Dragons</dd>
-
-            <dt>Жанр (категорія)</dt>
-            <dd>Альтернативний рок</dd>
-
-            <dt>Дата виходу</dt>
-            <dd><time datetime="2012-09-04">4 вересня 2012 року</time></dd>
-
-            <dt>Кількість треків</dt>
-            <dd><data value="11">11 композицій</data></dd>
-
-            <dt>Загальна тривалість</dt>
-            <dd><time datetime="PT43M33S">43 хв 33 с</time></dd>
-
-            <dt>Статус у колекції</dt>
-            <dd>Прослухано повністю (улюблений реліз)</dd>
-        </dl>
-    </section>
-
     <section id="tracklist">
         <h2>Трекліст альбому</h2>
+        <div class="table-wrap">
         <table class="data-table">
             <caption class="data-table__caption">Список композицій стандартного видання Night Visions</caption>
             <thead>
@@ -165,6 +175,7 @@
             </tr>
             </tbody>
         </table>
+        </div>
     </section>
 
     <section id="review-section" aria-labelledby="review-heading">
