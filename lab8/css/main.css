@@ -1271,7 +1271,7 @@
 
   .card__action[aria-pressed="true"] {
     background-color: var(--color-accent);
-    border-color: var(--color-accent);
+    border-color: transparent;
     color: var(--color-accent-text);
   }
 
@@ -1288,6 +1288,17 @@
     border-radius: var(--radius-pill);
     font-size: 0.9rem;
     font-weight: 600;
+  }
+
+  .not-found {
+    padding: var(--space-l);
+    background-color: var(--color-surface);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-m);
+  }
+
+  .not-found h2 {
+    margin-block-start: 0;
   }
 }
 
