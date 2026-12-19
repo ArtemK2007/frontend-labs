@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Деталі альбому - Каталог музичних альбомів</title>
+    <meta name="description" content="Детальна інформація, характеристики, повний трекліст та форма відгуку для альбому з каталогу музичних альбомів.">
+    <link rel="icon" href="./favicon.ico">
+    <link rel="stylesheet" href="./css/main.css">
+    <script type="module" src="./js/details-page.js"></script>
+    <script type="module" src="./js/feedback.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="site-header__brand">
+        <p class="site-header__title"><strong>Каталог музичних альбомів</strong></p>
+        <p class="site-header__author">Автор: Крячко Артем Костянтинович, група ІН-41/2</p>
+    </div>
+    <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link" href="./index.html">Каталог</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
+        </ul>
+    </nav>
+    <form class="site-header__search" action="./index.html" method="get" role="search" aria-label="Швидкий пошук у каталозі">
+        <input class="form__field site-header__search-input" type="search" name="q" placeholder="Пошук альбому..." aria-label="Пошук альбому">
+        <button class="button button--secondary site-header__search-btn" type="submit">Знайти</button>
+    </form>
+</header>
+
+<main>
+    <nav class="breadcrumbs" aria-label="Хлібні крихти">
+        <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item"><a href="./index.html">Каталог</a></li>
+            <li class="breadcrumbs__item" id="crumb-genre" hidden><a href="./index.html#catalog">Жанр</a></li>
+            <li class="breadcrumbs__item" id="crumb-current" aria-current="page">Завантаження...</li>
+        </ol>
+    </nav>
+
+    <h1 id="details-title">Завантаження...</h1>
+
+    <nav class="page-toc" aria-label="На цій сторінці" data-found-only hidden>
+        <ul class="page-toc__list">
+            <li class="page-toc__item"><a href="#specs">Характеристики</a></li>
+            <li class="page-toc__item"><a href="#description">Опис альбому</a></li>
+            <li class="page-toc__item"><a href="#tracklist">Трекліст</a></li>
+            <li class="page-toc__item"><a href="#review-section">Залишити відгук</a></li>
+        </ul>
+    </nav>
+
+    <div id="details-root">
+        <noscript>
+            <p class="catalog-noscript">Для відображення сторінки альбому потрібен увімкнений JavaScript.</p>
+        </noscript>
+    </div>
+
+    <section id="review-section" aria-labelledby="review-heading" data-found-only hidden>
+        <h2 id="review-heading">Залишити відгук про альбом</h2>
+        <p class="u-measure">Поділіться враженнями від прослуховування релізу. Форма перевіряється клієнтською валідацією поверх вбудованих обмежень HTML5.</p>
+
+        <div class="error-summary" id="review-error-summary" tabindex="-1" hidden></div>
+        <p class="form__status" id="review-status" aria-live="polite" hidden></p>
+
+        <form class="form" id="review-form" action="./details.html" method="get">
+            <input type="hidden" name="id" id="review-id" value="">
+            <div class="form__row">
+                <label class="form__label" for="reviewer-name">Ваше ім'я</label>
+                <input class="form__field" id="reviewer-name" name="reviewerName" type="text" autocomplete="name" required minlength="2" maxlength="60" aria-describedby="reviewer-name-error">
+                <p class="form__error" id="reviewer-name-error"></p>
+            </div>
+
+            <div class="form__row">
+                <label class="form__label" for="reviewer-email">Електронна пошта</label>
+                <input class="form__field" id="reviewer-email" name="reviewerEmail" type="email" autocomplete="email" required aria-describedby="reviewer-email-error">
+                <p class="form__error" id="reviewer-email-error"></p>
+            </div>
+
+            <div class="form__row">
+                <label class="form__label" for="reviewer-phone">Телефон</label>
+                <input class="form__field" id="reviewer-phone" name="reviewerPhone" type="tel" autocomplete="tel" pattern="\+380\d{9}" data-pattern-message="Введіть номер у форматі +380 і 9 цифр, наприклад +380501112233" aria-describedby="reviewer-phone-hint reviewer-phone-error">
+                <p class="form__hint" id="reviewer-phone-hint">Необов'язково. Формат: +380 і 9 цифр, наприклад +380501112233.</p>
+                <p class="form__error" id="reviewer-phone-error"></p>
+            </div>
+
+            <fieldset class="form__fieldset" id="rating-fieldset">
+                <legend class="form__legend">Оцінка альбому</legend>
+                <div class="form__choices">
+                    <label class="form__choice"><input id="rating-1" type="radio" name="rating" value="1" required> 1</label>
+                    <label class="form__choice"><input id="rating-2" type="radio" name="rating" value="2"> 2</label>
+                    <label class="form__choice"><input id="rating-3" type="radio" name="rating" value="3"> 3</label>
+                    <label class="form__choice"><input id="rating-4" type="radio" name="rating" value="4"> 4</label>
+                    <label class="form__choice"><input id="rating-5" type="radio" name="rating" value="5"> 5</label>
+                </div>
+                <p class="form__error" data-error-for="rating"></p>
+            </fieldset>
+
+            <div class="form__row">
+                <label class="form__label" for="review-track">Улюблений трек</label>
+                <input class="form__field" id="review-track" name="favoriteTrack" type="text" maxlength="120" placeholder="Наприклад, Radioactive" aria-describedby="review-track-hint review-track-error">
+                <p class="form__hint" id="review-track-hint">Необов'язково. Якщо заповнюєте, вкажіть назву треку з треклісту цього альбому.</p>
+                <p class="form__error" id="review-track-error"></p>
+            </div>
+
+            <div class="form__row">
+                <label class="form__label" for="review-comment">Коментар</label>
+                <textarea class="form__field" id="review-comment" name="comment" rows="4" cols="40" minlength="10" maxlength="500" aria-describedby="review-comment-hint review-comment-error"></textarea>
+                <p class="form__hint" id="review-comment-hint">Необов'язково. Якщо пишете коментар, залиште від 10 до 500 символів.</p>
+                <p class="form__error" id="review-comment-error"></p>
+            </div>
+
+            <div class="form__row">
+                <label class="form__choice" for="review-agree">
+                    <input id="review-agree" name="agreeRules" type="checkbox" value="yes" required data-required-message="Підтвердіть згоду з правилами публікації відгуку" aria-describedby="review-agree-error">
+                    Погоджуюся з правилами публікації відгуку
+                </label>
+                <p class="form__error" id="review-agree-error"></p>
+            </div>
+
+            <p class="form__actions">
+                <button class="button button--primary" type="submit">Надіслати відгук</button>
+            </p>
+        </form>
+    </section>
+
+    <p><a href="./index.html">&larr; Повернутися до каталогу альбомів</a></p>
+</main>
+
+<footer class="site-footer">
+    <p><a href="./admin.html">Адміністрування каталогу</a></p>
+    <p>&copy; 2026 Крячко Артем Костянтинович (Група ІН-41/2). Усі права захищено.</p>
+    <p>Зв'язок: <a href="mailto:artemkryachko2007@gmail.com">artemkryachko2007@gmail.com</a></p>
+</footer>
+</body>
+</html>
