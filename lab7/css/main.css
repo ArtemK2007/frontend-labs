@@ -1165,6 +1165,62 @@
     grid-template-columns: subgrid;
     align-items: baseline;
   }
+
+  /* --- 5. Сітка форм, структурні псевдокласи та декоративний псевдоелемент --- */
+  .form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-m);
+    max-inline-size: 52rem;
+  }
+
+  .form__fieldset {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-s) var(--space-m);
+    grid-column: 1 / -1;
+    margin-block-end: 0;
+  }
+
+  .form__row {
+    margin-block-end: 0;
+    min-inline-size: 0;
+  }
+
+  .form__hint,
+  .form__row:has(textarea),
+  .form__row:has([type="checkbox"]),
+  .form__actions {
+    grid-column: 1 / -1;
+  }
+
+  .form__hint {
+    margin-block-end: 0;
+  }
+
+  .catalog-list {
+    position: relative;
+  }
+
+  .catalog-list::before {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(var(--space-s) * -1);
+    inset-inline: 0;
+    block-size: 2px;
+    background-color: var(--color-accent);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .catalog-list:has(.catalog-empty) {
+    min-block-size: 10rem;
+    align-content: center;
+  }
+
+  .catalog-list__item:only-child {
+    max-inline-size: 26rem;
+  }
 }
 
 /* --------------------------------------------------------------------------
