@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редагування альбому - Адміністрування каталогу</title>
+    <meta name="description" content="Форма редагування параметрів музичного альбому з каталогу.">
+    <link rel="icon" href="./favicon.ico">
+    <link rel="stylesheet" href="./css/main.css">
+    <script type="module" src="./js/admin-edit-page.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="site-header__brand">
+        <p class="site-header__title"><strong>Каталог музичних альбомів</strong></p>
+        <p class="site-header__author">Автор: Крячко Артем Костянтинович, група ІН-41/2</p>
+    </div>
+    <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link" href="./index.html">Каталог</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
+        </ul>
+    </nav>
+    <form class="site-header__search" action="./index.html" method="get" role="search" aria-label="Швидкий пошук у каталозі">
+        <input class="form__field site-header__search-input" type="search" name="query" placeholder="Пошук альбому..." aria-label="Пошук альбому">
+        <button class="button button--secondary site-header__search-btn" type="submit">Знайти</button>
+    </form>
+</header>
+
+<main>
+    <nav class="breadcrumbs" aria-label="Хлібні крихти">
+        <ol class="breadcrumbs__list">
+            <li class="breadcrumbs__item"><a href="./admin.html">Адміністрування</a></li>
+            <li class="breadcrumbs__item" id="edit-crumb-current" aria-current="page">Редагування альбому</li>
+        </ol>
+    </nav>
+
+    <h1 id="edit-title-heading">Редагування альбому</h1>
+    <p class="u-measure" id="edit-lead">Змініть необхідні поля та збережіть оновлення. Кнопка «Скасувати зміни» повертає форму до початкових значень цього запису.</p>
+
+    <section class="not-found" id="edit-not-found" hidden>
+        <h2>Позицію не знайдено</h2>
+        <p>Альбому з таким ідентифікатором немає в каталозі. Перевірте посилання або оберіть альбом зі списку.</p>
+        <p><a href="./admin.html">&larr; Повернутися до адміністрування</a></p>
+    </section>
+
+    <div class="error-summary" id="edit-error-summary" tabindex="-1" hidden></div>
+
+    <form class="form" id="edit-album-form" action="./admin.html" method="get">
+        <input type="hidden" name="id" value="">
+
+        <fieldset class="form__fieldset">
+            <legend class="form__legend">Основні дані альбому</legend>
+
+            <div class="form__row">
+                <label class="form__label" for="edit-title">Назва альбому</label>
+                <input class="form__field" id="edit-title" name="title" type="text" required minlength="2" maxlength="100" aria-describedby="edit-title-hint edit-title-error">
+                <p class="form__hint" id="edit-title-hint">Обов'язкове поле, від 2 до 100 символів (унікальна назва).</p>
+                <p class="form__error" id="edit-title-error"></p>
+            </div>
+
+            <div class="form__row">
+                <label class="form__label" for="edit-code">Код релізу (артикул)</label>
+                <input class="form__field" id="edit-code" name="catalogCode" type="text" required pattern="[A-Z]{2}-\d{3}" data-pattern-message="Введіть код у форматі двох великих латинських літер, дефіса і трьох цифр (наприклад, AL-001)" aria-describedby="edit-code-hint edit-code-error">
+                <p class="form__hint" id="edit-code-hint">Формат: дві великі латинські літери, дефіс і три цифри, наприклад AL-001.</p>
+                <p class="form__error" id="edit-code-error"></p>
+            </div>
+
+            <div class="form__row">
+                <label class="form__label" for="edit-artist">Виконавець</label>
+                <input class="form__field" id="edit-artist" name="artist" type="text" list="edit-artists-list" required minlength="2" maxlength="80" aria-describedby="edit-artist-hint edit-artist-error">
+                <datalist id="edit-artists-list">
+                    <option value="Imagine Dragons"></option>
+                    <option value="Coldplay"></option>
+                    <option value="Yarmak"></option>
+                    <option value="Daft Punk"></option>
+                </datalist>
+                <p class="form__hint" id="edit-artist-hint">Оберіть виконавця зі списку або введіть власний варіант (від 2 до 80 символів).</p>
+                <p class="form__error" id="edit-artist-error"></p>
+            </div>
+
+            <div class="form__row">
+                <label class="form__label" for="edit-genre">Жанр</label>
+                <select class="form__field" id="edit-genre" name="genre" required aria-describedby="edit-genre-error">
+                    <option value="">Оберіть жанр</option>
+                    <option value="alt-rock">Альтернативний рок</option>
+                    <option value="pop-rock">Поп-рок</option>
+                    <option value="hip-hop">Хіп-хоп / Реп</option>
+                    <option value="electronic">Електронна музика</option>
+                </select>
+                <p class="form__error" id="edit-genre-error"></p>
+            </div>
+        </fieldset>
+
+        <fieldset class="form__fieldset">
+            <legend class="form__legend">Деталі випуску та обкладинка</legend>
+
+            <div class="form__row">
+                <label class="form__label" for="edit-year">Рік випуску</label>
+                <input class="form__field" id="edit-year" name="releaseYear" type="number" min="1950" max="2026" step="1" required aria-describedby="edit-year-hint edit-year-error">
+                <p class="form__hint" id="edit-year-hint">Ціле число від 1950 до поточного року.</p>
+                <p class="form__error" id="edit-year-error"></p>
+            </div>
+
+            <div class="form__row">
+                <label class="form__label" for="edit-tracks">Кількість треків</label>
+                <input class="form__field" id="edit-tracks" name="trackCount" type="number" min="1" max="99" step="1" required aria-describedby="edit-tracks-hint edit-tracks-error">
+                <p class="form__hint" id="edit-tracks-hint">Ціле число від 1 до 99.</p>
+                <p class="form__error" id="edit-tracks-error"></p>
+            </div>
+
+            <div class="form__row">
+                <label class="form__label" for="edit-duration">Сумарна тривалість (хв:сс)</label>
+                <input class="form__field" id="edit-duration" name="totalDuration" type="text" required pattern="\d+:\d{2}" data-pattern-message="Вкажіть тривалість у форматі хв:сс, наприклад 43:33" aria-describedby="edit-duration-hint edit-duration-error">
+                <p class="form__hint" id="edit-duration-hint">Формат хв:сс, секунд не більше 59 (наприклад, 43:33).</p>
+                <p class="form__error" id="edit-duration-error"></p>
+            </div>
+
+            <div class="form__row">
+                <label class="form__label" for="edit-date">Дата релізу</label>
+                <input class="form__field" id="edit-date" name="releaseDate" type="date" min="1950-01-01" max="2026-12-31" required aria-describedby="edit-date-hint edit-date-error">
+                <p class="form__hint" id="edit-date-hint">Не пізніше сьогоднішньої дати; рік має збігатися з роком випуску.</p>
+                <p class="form__error" id="edit-date-error"></p>
+            </div>
+
+            <div class="form__row">
+                <label class="form__label" for="edit-price">Орієнтовна ціна, грн</label>
+                <input class="form__field" id="edit-price" name="price" type="number" min="1" max="50000" step="1" aria-describedby="edit-price-hint edit-price-error">
+                <p class="form__hint" id="edit-price-hint">Необов'язково. Від 1 до 50 000 грн.</p>
+                <p class="form__error" id="edit-price-error"></p>
+            </div>
+
+            <div class="form__row">
+                <label class="form__label" for="edit-cover">Замінити обкладинку альбому</label>
+                <input class="form__field" id="edit-cover" name="coverFile" type="file" accept="image/webp,image/jpeg,image/png" aria-describedby="edit-cover-hint edit-cover-error">
+                <p class="form__hint" id="edit-cover-hint">Завантажте новий файл формату WebP, JPEG або PNG за потреби.</p>
+                <p class="form__error" id="edit-cover-error"></p>
+            </div>
+
+            <div class="form__row">
+                <label class="form__label" for="edit-description">Короткий опис</label>
+                <textarea class="form__field" id="edit-description" name="description" rows="4" cols="40" maxlength="500" aria-describedby="edit-description-hint edit-description-error"></textarea>
+                <p class="form__hint" id="edit-description-hint">Необов'язково. Якщо заповнюєте, від 10 до 500 символів без пробілів.</p>
+                <p class="form__error" id="edit-description-error"></p>
+            </div>
+
+            <div class="form__row">
+                <label class="form__choice" for="edit-favorite">
+                    <input id="edit-favorite" name="inFavorites" type="checkbox" value="yes">
+                    Є у вибраній колекції
+                </label>
+            </div>
+        </fieldset>
+
+        <p class="form__actions">
+            <button class="button button--primary" type="submit">Зберегти зміни</button>
+            <button class="button button--secondary" type="reset">Скасувати зміни</button>
+        </p>
+    </form>
+
+    <section class="preview-section" id="edit-preview" aria-labelledby="edit-preview-heading" hidden>
+        <h2 id="edit-preview-heading">Попередній перегляд оновленого альбому</h2>
+        <div class="preview-grid">
+            <div id="edit-preview-card"></div>
+            <pre class="preview-json" id="edit-preview-json"></pre>
+        </div>
+    </section>
+
+    <template id="card-template">
+        <article class="card">
+            <h3 class="card__title"><a class="card__title-link" href="./details.html"></a></h3>
+            <img class="card__image" src="./favicon.ico" alt="" width="400" height="400" sizes="(max-width: 600px) 400px, 800px" loading="lazy">
+            <p class="card__meta"><strong>Виконавець:</strong> <span class="card__artist"></span></p>
+            <div class="card__tags">
+                <strong>Жанр:</strong>
+                <span class="card__badge"></span>
+                <span class="card__status" hidden>Немає в наявності</span>
+            </div>
+            <div class="card__more">
+                <button class="button button--secondary card__action card__toggle" type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+                <p class="card__description" hidden></p>
+            </div>
+            <div class="card__footer">
+                <span class="card__meta-item"><strong>Рік:</strong> <time class="card__year" datetime="2000-01-01">2000</time></span>
+                <span class="card__meta-item"><strong>Треків:</strong> <data class="card__numeric card__tracks"></data></span>
+                <button class="button button--secondary card__action card__favorite" type="button" data-action="favorite" aria-pressed="false">У вибране</button>
+                <a class="card__link" href="./details.html">Детальніше</a>
+            </div>
+        </article>
+    </template>
+
+    <p><a href="./admin.html">&larr; Повернутися до адміністрування</a></p>
+</main>
+
+<footer class="site-footer">
+    <p><a href="./admin.html">Адміністрування каталогу</a></p>
+    <p>&copy; 2026 Крячко Артем Костянтинович (Група ІН-41/2). Усі права захищено.</p>
+    <p>Зв'язок: <a href="mailto:artemkryachko2007@gmail.com">artemkryachko2007@gmail.com</a></p>
+</footer>
+</body>
+</html>
