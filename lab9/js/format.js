@@ -1,0 +1,62 @@
+const LOCALE = 'uk-UA';
+
+const priceFormatter = new Intl.NumberFormat(LOCALE, {
+  style: 'currency',
+  currency: 'UAH',
+  maximumFractionDigits: 0,
+});
+const dateFormatter = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'long', timeZone: 'UTC' });
+const yearFormatter = new Intl.DateTimeFormat(LOCALE, { year: 'numeric', timeZone: 'UTC' });
+const pluralRules = new Intl.PluralRules(LOCALE);
+
+export const ALBUM_FORMS = { one: 'альбом', few: 'альбоми', many: 'альбомів', other: 'альбому' };
+export const TRACK_FORMS = { one: 'трек', few: 'треки', many: 'треків', other: 'треку' };
+
+export function formatPrice(value) {
+  return priceFormatter.format(value);
+}
+
+export function formatDate(isoDate) {
+  return dateFormatter.format(new Date(isoDate));
+}
+
+export function formatYear(isoDate) {
+  return yearFormatter.format(new Date(isoDate));
+}
+
+export function pluralize(count, forms) {
+  return forms[pluralRules.select(count)];
+}
+
+export function buildDetailsUrl(id, base) {
+  const url = new URL('details.html', base);
+  url.searchParams.set('id', id);
+  return url.href;
+}
+
+export function parseDuration(text) {
+  const parts = text.split(':').map(Number);
+  return parts.reduce((total, part) => total * 60 + part, 0);
+}
+
+export function toIsoDuration(totalSeconds) {
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  const hoursPart = hours > 0 ? `${hours}H` : '';
+  const minutesPart = minutes > 0 ? `${minutes}M` : '';
+  const secondsPart = seconds > 0 || (hours === 0 && minutes === 0) ? `${seconds}S` : '';
+  return `PT${hoursPart}${minutesPart}${secondsPart}`;
+}
+
+export function formatDuration(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = String(totalSeconds % 60).padStart(2, '0');
+  return `${String(minutes).padStart(2, '0')}:${seconds}`;
+}
+
+export function formatTotalDuration(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${minutes} хв ${seconds} с`;
+}
