@@ -1221,6 +1221,53 @@
   .catalog-list__item:only-child {
     max-inline-size: 26rem;
   }
+
+  /* ==========================================================================
+     ЛР № 8 — Динамічний каталог: шаблон картки та порожній стан
+     ========================================================================== */
+  .catalog-status {
+    margin-block-end: var(--space-m);
+    color: var(--color-text-muted);
+  }
+
+  .catalog-noscript {
+    padding: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-s);
+  }
+
+  .card[data-in-stock="false"] {
+    opacity: 0.65;
+  }
+
+  .card__status {
+    padding-block: 0.15em;
+    padding-inline: 0.6em;
+    border: 1px solid var(--color-error);
+    border-radius: var(--radius-pill);
+    color: var(--color-error);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .card__more {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-s);
+    min-inline-size: 0;
+  }
+
+  .card__more .card__description {
+    margin-block: 0;
+  }
+
+  .card__action {
+    margin-inline-end: 0;
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-m);
+    font-size: 0.9rem;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1237,5 +1284,9 @@
 
   .u-measure {
     max-inline-size: var(--measure);
+  }
+
+  [hidden] {
+    display: none;
   }
 }
