@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адміністрування каталогу - Каталог музичних альбомів</title>
+    <meta name="description" content="Навчальна сторінка адміністрування каталогу музичних альбомів із таблицею релізів та формою додавання нового запису.">
+    <link rel="icon" href="./favicon.ico">
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="site-header__brand">
+        <p class="site-header__title"><strong>Каталог музичних альбомів</strong></p>
+        <p class="site-header__author">Автор: Крячко Артем Костянтинович, група ІН-41/2</p>
+    </div>
+    <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link" href="./index.html">Каталог</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
+        </ul>
+    </nav>
+    <form class="site-header__search" action="./index.html" method="get" role="search" aria-label="Швидкий пошук у каталозі">
+        <input class="form__field site-header__search-input" type="search" name="q" placeholder="Пошук альбому..." aria-label="Пошук альбому">
+        <button class="button button--secondary site-header__search-btn" type="submit">Знайти</button>
+    </form>
+</header>
+
+<main>
+    <h1>Адміністрування каталогу</h1>
+    <p class="u-measure">Ця сторінка є навчальною імітацією адміністративного інтерфейсу. Перевірка полів у браузері допомагає уникнути помилок введення, але не захищає дані: контроль доступу та остаточна валідація виконуються на сервері.</p>
+
+    <section aria-labelledby="catalog-table-heading">
+        <h2 id="catalog-table-heading">Елементи каталогу</h2>
+        <p class="u-measure">На поточному етапі кожне посилання «Редагувати» відкриває навчальну форму редагування для альбому Night Visions.</p>
+        <div class="table-wrap">
+        <table class="data-table">
+            <caption class="data-table__caption">Перелік музичних альбомів у каталозі</caption>
+            <thead>
+            <tr>
+                <th scope="col">Назва</th>
+                <th scope="col">Виконавець</th>
+                <th scope="col">Жанр</th>
+                <th class="data-table__num" scope="col">Рік</th>
+                <th class="data-table__num" scope="col">Треків</th>
+                <th scope="col">У вибраному</th>
+                <th scope="col">Дії</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <th scope="row">Night Visions</th>
+                <td>Imagine Dragons</td>
+                <td>Альтернативний рок</td>
+                <td class="data-table__num">2012</td>
+                <td class="data-table__num">11</td>
+                <td>Так</td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html" aria-label="Редагувати Night Visions">Редагувати</a>
+                        <a href="./details.html" aria-label="Переглянути Night Visions">Деталі</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">A Head Full of Dreams</th>
+                <td>Coldplay</td>
+                <td>Поп-рок</td>
+                <td class="data-table__num">2015</td>
+                <td class="data-table__num">11</td>
+                <td>Так</td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html" aria-label="Редагувати A Head Full of Dreams">Редагувати</a>
+                        <a href="./details.html" aria-label="Переглянути A Head Full of Dreams">Деталі</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">Evolve</th>
+                <td>Imagine Dragons</td>
+                <td>Поп-рок</td>
+                <td class="data-table__num">2017</td>
+                <td class="data-table__num">11</td>
+                <td>Ні</td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html" aria-label="Редагувати Evolve">Редагувати</a>
+                        <a href="./details.html" aria-label="Переглянути Evolve">Деталі</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">Restart</th>
+                <td>Yarmak</td>
+                <td>Хіп-хоп / Реп</td>
+                <td class="data-table__num">2017</td>
+                <td class="data-table__num">16</td>
+                <td>Так</td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html" aria-label="Редагувати Restart">Редагувати</a>
+                        <a href="./details.html" aria-label="Переглянути Restart">Деталі</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">Parachutes</th>
+                <td>Coldplay</td>
+                <td>Альтернативний рок</td>
+                <td class="data-table__num">2000</td>
+                <td class="data-table__num">10</td>
+                <td>Ні</td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html" aria-label="Редагувати Parachutes">Редагувати</a>
+                        <a href="./details.html" aria-label="Переглянути Parachutes">Деталі</a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">Random Access Memories</th>
+                <td>Daft Punk</td>
+                <td>Електронна музика</td>
+                <td class="data-table__num">2013</td>
+                <td class="data-table__num">13</td>
+                <td>Так</td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html" aria-label="Редагувати Random Access Memories">Редагувати</a>
+                        <a href="./details.html" aria-label="Переглянути Random Access Memories">Деталі</a>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        </div>
+    </section>
+
+    <section aria-labelledby="add-album-heading">
+        <h2 id="add-album-heading">Додати новий альбом</h2>
+        <form class="form" id="album-form" action="./admin.html" method="get">
+            <fieldset class="form__fieldset">
+                <legend class="form__legend">Основні дані альбому</legend>
+
+                <p class="form__row">
+                    <label class="form__label" for="album-title">Назва альбому</label>
+                    <input class="form__field" id="album-title" name="title" type="text" required minlength="2" maxlength="100" aria-describedby="album-title-hint">
+                </p>
+                <p class="form__hint" id="album-title-hint">Обов'язкове поле, від 2 до 100 символів.</p>
+
+                <p class="form__row">
+                    <label class="form__label" for="album-code">Код релізу (артикул)</label>
+                    <input class="form__field" id="album-code" name="catalogCode" type="text" required pattern="[A-Z]{2}-\d{3}" aria-describedby="album-code-hint">
+                </p>
+                <p class="form__hint" id="album-code-hint">Формат: дві великі латинські літери, дефіс і три цифри, наприклад AL-001.</p>
+
+                <p class="form__row">
+                    <label class="form__label" for="album-artist">Виконавець</label>
+                    <input class="form__field" id="album-artist" name="artist" type="text" list="artists-list" required minlength="2" maxlength="80" aria-describedby="album-artist-hint">
+                    <datalist id="artists-list">
+                        <option value="Imagine Dragons"></option>
+                        <option value="Coldplay"></option>
+                        <option value="Yarmak"></option>
+                        <option value="Daft Punk"></option>
+                    </datalist>
+                </p>
+                <p class="form__hint" id="album-artist-hint">Оберіть виконавця зі списку підказок або введіть власний варіант.</p>
+
+                <p class="form__row">
+                    <label class="form__label" for="album-genre">Жанр</label>
+                    <select class="form__field" id="album-genre" name="genre" required>
+                        <option value="">Оберіть жанр</option>
+                        <option value="alt-rock">Альтернативний рок</option>
+                        <option value="pop-rock">Поп-рок</option>
+                        <option value="hip-hop">Хіп-хоп / Реп</option>
+                        <option value="electronic">Електронна музика</option>
+                    </select>
+                </p>
+            </fieldset>
+
+            <fieldset class="form__fieldset">
+                <legend class="form__legend">Деталі випуску та обкладинка</legend>
+
+                <p class="form__row">
+                    <label class="form__label" for="album-year">Рік випуску</label>
+                    <input class="form__field" id="album-year" name="releaseYear" type="number" min="1950" max="2026" step="1" required aria-describedby="album-year-hint">
+                </p>
+                <p class="form__hint" id="album-year-hint">Ціле число від 1950 до 2026.</p>
+
+                <p class="form__row">
+                    <label class="form__label" for="album-tracks">Кількість треків</label>
+                    <input class="form__field" id="album-tracks" name="trackCount" type="number" min="1" max="100" step="1" required aria-describedby="album-tracks-hint">
+                </p>
+                <p class="form__hint" id="album-tracks-hint">Ціле число від 1 до 100.</p>
+
+                <p class="form__row">
+                    <label class="form__label" for="album-date">Дата релізу</label>
+                    <input class="form__field" id="album-date" name="releaseDate" type="date" min="1950-01-01" max="2026-12-31" required aria-describedby="album-date-hint">
+                </p>
+                <p class="form__hint" id="album-date-hint">Дата у межах від 1950-01-01 до 2026-12-31.</p>
+
+                <p class="form__row">
+                    <label class="form__label" for="album-cover">Обкладинка альбому</label>
+                    <input class="form__field" id="album-cover" name="coverFile" type="file" accept="image/webp,image/jpeg,image/png" aria-describedby="album-cover-hint">
+                </p>
+                <p class="form__hint" id="album-cover-hint">Файл у форматі WebP, JPEG або PNG. Поле не обов'язкове.</p>
+
+                <p class="form__row">
+                    <label class="form__label" for="album-description">Короткий опис</label>
+                    <textarea class="form__field" id="album-description" name="description" rows="4" cols="40" maxlength="500" aria-describedby="album-description-hint"></textarea>
+                </p>
+                <p class="form__hint" id="album-description-hint">Необов'язково. До 500 символів.</p>
+
+                <p class="form__row">
+                    <label class="form__choice" for="album-favorite">
+                        <input id="album-favorite" name="inFavorites" type="checkbox" value="yes">
+                        Є у вибраній колекції
+                    </label>
+                </p>
+            </fieldset>
+
+            <p class="form__actions">
+                <button class="button button--primary" type="submit">Додати</button>
+                <button class="button button--secondary" type="reset">Очистити</button>
+            </p>
+        </form>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p><a href="./admin.html" aria-current="page">Адміністрування каталогу</a></p>
+    <p>&copy; 2026 Крячко Артем Костянтинович (Група ІН-41/2). Усі права захищено.</p>
+    <p>Зв'язок: <a href="mailto:artemkryachko2007@gmail.com">artemkryachko2007@gmail.com</a></p>
+</footer>
+</body>
+</html>

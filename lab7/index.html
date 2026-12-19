@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог музичних альбомів - Крячко Артем</title>
+    <meta name="description" content="Головна сторінка каталогу музичних альбомів із фільтрацією за жанрами та переходом до детального опису релізів.">
+    <link rel="icon" href="./favicon.ico">
+    <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="site-header__brand">
+        <h1 class="site-header__title">Каталог музичних альбомів</h1>
+        <p class="site-header__author">Автор: Крячко Артем Костянтинович, група ІН-41/2</p>
+    </div>
+    <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link" href="./index.html" aria-current="page">Каталог</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
+        </ul>
+    </nav>
+    <form class="site-header__search" action="./index.html" method="get" role="search" aria-label="Швидкий пошук у каталозі">
+        <input class="form__field site-header__search-input" type="search" name="q" placeholder="Пошук альбому..." aria-label="Пошук альбому">
+        <button class="button button--secondary site-header__search-btn" type="submit">Знайти</button>
+    </form>
+</header>
+
+<main>
+    <section id="filters">
+        <h2>Фільтрація та пошук</h2>
+        <form class="filter-form" action="#" method="GET">
+            <div class="filter-form__group">
+                <label class="filter-form__label" for="filter-search">Пошук за назвою чи виконавцем</label>
+                <input class="form__field filter-form__input" id="filter-search" name="query" type="search" placeholder="Наприклад, Coldplay">
+            </div>
+            <div class="filter-form__group">
+                <label class="filter-form__label" for="filter-sort">Сортування</label>
+                <select class="filter-form__select" id="filter-sort" name="sort">
+                    <option value="default">За замовчуванням</option>
+                    <option value="year-desc">Спочатку новіші</option>
+                    <option value="year-asc">Спочатку старіші</option>
+                    <option value="tracks-desc">Більше треків</option>
+                    <option value="title-asc">За назвою (А–Я)</option>
+                </select>
+            </div>
+            <fieldset class="filter-form__fieldset">
+                <legend class="filter-form__legend">Оберіть жанр</legend>
+                <div class="chips">
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="genre" value="all" checked>
+                        <span>Усі жанри</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="genre" value="alt-rock">
+                        <span>Альтернативний рок</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="genre" value="pop-rock">
+                        <span>Поп-рок</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="genre" value="hip-hop">
+                        <span>Хіп-хоп / Реп</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="genre" value="electronic">
+                        <span>Електронна музика</span>
+                    </label>
+                </div>
+            </fieldset>
+            <div class="filter-form__actions">
+                <button class="button button--primary" type="submit">Застосувати</button>
+            </div>
+        </form>
+    </section>
+
+    <section id="catalog">
+        <h2>Колекція альбомів</h2>
+        <ul class="catalog-list">
+            <li class="catalog-list__item">
+                <article class="card">
+                    <h3 class="card__title"><a href="./details.html">Night Visions</a></h3>
+                    <img
+                            class="card__image"
+                            src="./assets/img/night-visions-800w.jpg"
+                            srcset="./assets/img/night-visions-400w.jpg 400w, ./assets/img/night-visions-800w.jpg 800w"
+                            sizes="(max-width: 600px) 400px, 800px"
+                            alt="Обкладинка альбому Night Visions гурту Imagine Dragons"
+                            title="Imagine Dragons - Night Visions"
+                            fetchpriority="high">
+                    <p class="card__meta"><strong>Виконавець:</strong> Imagine Dragons</p>
+                    <div class="card__tags">
+                        <strong>Жанр:</strong>
+                        <span class="card__badge" data-genre="alt-rock">Альтернативний рок</span>
+                    </div>
+                    <p class="card__description"><strong>Опис:</strong> Дебютний студійний альбом американського рок-гурту, який приніс їм світову популярність завдяки хітам «Radioactive» та «Demons».</p>
+                    <div class="card__footer">
+                        <span class="card__meta-item"><strong>Рік:</strong> <time datetime="2012-09-04">2012</time></span>
+                        <span class="card__meta-item"><strong>Треків:</strong> <data class="card__numeric" value="11">11</data></span>
+                        <a class="card__link" href="./details.html">Детальніше</a>
+                    </div>
+                </article>
+            </li>
+
+            <li class="catalog-list__item">
+                <article class="card">
+                    <h3 class="card__title"><a href="./details.html">A Head Full of Dreams</a></h3>
+                    <img
+                            class="card__image"
+                            src="./assets/img/head-full-of-dreams-800w.jpg"
+                            srcset="./assets/img/head-full-of-dreams-400w.jpg 400w, ./assets/img/head-full-of-dreams-800w.jpg 800w"
+                            sizes="(max-width: 600px) 400px, 800px"
+                            alt="Обкладинка альбому A Head Full of Dreams гурту Coldplay"
+                            title="Coldplay - A Head Full of Dreams"
+                            loading="lazy">
+                    <p class="card__meta"><strong>Виконавець:</strong> Coldplay</p>
+                    <div class="card__tags">
+                        <strong>Жанр:</strong>
+                        <span class="card__badge" data-genre="pop-rock">Поп-рок</span>
+                    </div>
+                    <p class="card__description"><strong>Опис:</strong> Сьомий студійний альбом британського гурту, що вирізняється яскравим звучанням та позитивною атмосферою.</p>
+                    <div class="card__footer">
+                        <span class="card__meta-item"><strong>Рік:</strong> <time datetime="2015-12-04">2015</time></span>
+                        <span class="card__meta-item"><strong>Треків:</strong> <data class="card__numeric" value="11">11</data></span>
+                        <a class="card__link" href="./details.html">Детальніше</a>
+                    </div>
+                </article>
+            </li>
+
+            <li class="catalog-list__item">
+                <article class="card">
+                    <h3 class="card__title"><a href="./details.html">Evolve</a></h3>
+                    <img
+                            class="card__image"
+                            src="./assets/img/evolve-800w.jpg"
+                            srcset="./assets/img/evolve-400w.jpg 400w, ./assets/img/evolve-800w.jpg 800w"
+                            sizes="(max-width: 600px) 400px, 800px"
+                            alt="Обкладинка альбому Evolve гурту Imagine Dragons"
+                            title="Imagine Dragons - Evolve"
+                            loading="lazy">
+                    <p class="card__meta"><strong>Виконавець:</strong> Imagine Dragons</p>
+                    <div class="card__tags">
+                        <strong>Жанр:</strong>
+                        <span class="card__badge" data-genre="pop-rock">Поп-рок</span>
+                    </div>
+                    <p class="card__description"><strong>Опис:</strong> Третій студійний альбом гурту з динамічним електронним та роковим звучанням, що містить треки «Believer» і «Thunder».</p>
+                    <div class="card__footer">
+                        <span class="card__meta-item"><strong>Рік:</strong> <time datetime="2017-06-23">2017</time></span>
+                        <span class="card__meta-item"><strong>Треків:</strong> <data class="card__numeric" value="11">11</data></span>
+                        <a class="card__link" href="./details.html">Детальніше</a>
+                    </div>
+                </article>
+            </li>
+
+            <li class="catalog-list__item">
+                <article class="card">
+                    <h3 class="card__title"><a href="./details.html">Restart</a></h3>
+                    <img
+                            class="card__image"
+                            src="./assets/img/restart-800w.jpg"
+                            srcset="./assets/img/restart-400w.jpg 400w, ./assets/img/restart-800w.jpg 800w"
+                            sizes="(max-width: 600px) 400px, 800px"
+                            alt="Обкладинка альбому Restart виконавця Yarmak"
+                            title="Yarmak - Restart"
+                            loading="lazy">
+                    <p class="card__meta"><strong>Виконавець:</strong> Yarmak</p>
+                    <div class="card__tags">
+                        <strong>Жанр:</strong>
+                        <span class="card__badge" data-genre="hip-hop">Хіп-хоп / Реп</span>
+                    </div>
+                    <p class="card__description"><strong>Опис:</strong> Четвертий студійний альбом українського реп-виконавця, що поєднує соціальну лірику, потужні біти та треки українською й російською мовами.</p>
+                    <div class="card__footer">
+                        <span class="card__meta-item"><strong>Рік:</strong> <time datetime="2017-04-07">2017</time></span>
+                        <span class="card__meta-item"><strong>Треків:</strong> <data class="card__numeric" value="16">16</data></span>
+                        <a class="card__link" href="./details.html">Детальніше</a>
+                    </div>
+                </article>
+            </li>
+
+            <li class="catalog-list__item">
+                <article class="card">
+                    <h3 class="card__title"><a href="./details.html">Parachutes</a></h3>
+                    <img
+                            class="card__image"
+                            src="./assets/img/parachutes-800w.jpg"
+                            srcset="./assets/img/parachutes-400w.jpg 400w, ./assets/img/parachutes-800w.jpg 800w"
+                            sizes="(max-width: 600px) 400px, 800px"
+                            alt="Обкладинка альбому Parachutes гурту Coldplay з жовтим глобусом"
+                            title="Coldplay - Parachutes"
+                            loading="lazy">
+                    <p class="card__meta"><strong>Виконавець:</strong> Coldplay</p>
+                    <div class="card__tags">
+                        <strong>Жанр:</strong>
+                        <span class="card__badge" data-genre="alt-rock">Альтернативний рок</span>
+                    </div>
+                    <p class="card__description"><strong>Опис:</strong> Дебютний альбом, який заклав основу меланхолійного та мелодійного стилю гурту, зокрема завдяки пісні «Yellow».</p>
+                    <div class="card__footer">
+                        <span class="card__meta-item"><strong>Рік:</strong> <time datetime="2000-07-10">2000</time></span>
+                        <span class="card__meta-item"><strong>Треків:</strong> <data class="card__numeric" value="10">10</data></span>
+                        <a class="card__link" href="./details.html">Детальніше</a>
+                    </div>
+                </article>
+            </li>
+
+            <li class="catalog-list__item">
+                <article class="card">
+                    <h3 class="card__title"><a href="./details.html">Random Access Memories</a></h3>
+                    <img
+                            class="card__image"
+                            src="./assets/img/ram-800w.jpg"
+                            srcset="./assets/img/ram-400w.jpg 400w, ./assets/img/ram-800w.jpg 800w"
+                            sizes="(max-width: 600px) 400px, 800px"
+                            alt="Обкладинка альбому Random Access Memories дуету Daft Punk"
+                            title="Daft Punk - Random Access Memories"
+                            loading="lazy">
+                    <p class="card__meta"><strong>Виконавець:</strong> Daft Punk</p>
+                    <div class="card__tags">
+                        <strong>Жанр:</strong>
+                        <span class="card__badge" data-genre="electronic">Електронна музика</span>
+                    </div>
+                    <p class="card__description"><strong>Опис:</strong> Культовий альбом французького електронного дуету, записаний із залученням живих інструментів та запрошених вокалістів.</p>
+                    <div class="card__footer">
+                        <span class="card__meta-item"><strong>Рік:</strong> <time datetime="2013-05-17">2013</time></span>
+                        <span class="card__meta-item"><strong>Треків:</strong> <data class="card__numeric" value="13">13</data></span>
+                        <a class="card__link" href="./details.html">Детальніше</a>
+                    </div>
+                </article>
+            </li>
+        </ul>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p><a href="./admin.html">Адміністрування каталогу</a></p>
+    <p>&copy; 2026 Крячко Артем Костянтинович (Група ІН-41/2). Усі права захищено.</p>
+    <p>Зв'язок: <a href="mailto:artemkryachko2007@gmail.com">artemkryachko2007@gmail.com</a></p>
+</footer>
+</body>
+</html>
