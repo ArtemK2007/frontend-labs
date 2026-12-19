@@ -1124,6 +1124,20 @@
     aspect-ratio: 1 / 1;
     object-fit: cover;
   }
+
+  /* --- 3. Двоступенева підсітка (subgrid) для карток --- */
+  .catalog-list__item {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+  }
+
+  .card {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    row-gap: var(--space-s);
+  }
 }
 
 /* --------------------------------------------------------------------------
