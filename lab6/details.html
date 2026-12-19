@@ -201,11 +201,13 @@
 
             <fieldset class="form__fieldset">
                 <legend class="form__legend">Оцінка альбому</legend>
-                <label class="form__choice"><input type="radio" name="rating" value="1" required> 1</label>
-                <label class="form__choice"><input type="radio" name="rating" value="2"> 2</label>
-                <label class="form__choice"><input type="radio" name="rating" value="3"> 3</label>
-                <label class="form__choice"><input type="radio" name="rating" value="4"> 4</label>
-                <label class="form__choice"><input type="radio" name="rating" value="5"> 5</label>
+                <div class="form__choices">
+                    <label class="form__choice"><input type="radio" name="rating" value="1" required> 1</label>
+                    <label class="form__choice"><input type="radio" name="rating" value="2"> 2</label>
+                    <label class="form__choice"><input type="radio" name="rating" value="3"> 3</label>
+                    <label class="form__choice"><input type="radio" name="rating" value="4"> 4</label>
+                    <label class="form__choice"><input type="radio" name="rating" value="5"> 5</label>
+                </div>
             </fieldset>
 
             <p class="form__row">
@@ -239,7 +241,7 @@
                 </label>
             </p>
 
-            <p>
+            <p class="form__actions">
                 <button class="button button--primary" type="submit">Надіслати відгук</button>
             </p>
         </form>

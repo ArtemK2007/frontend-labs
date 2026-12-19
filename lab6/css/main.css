@@ -843,13 +843,13 @@
 
   .chip:has(.chip__input:checked) {
     background-color: var(--color-accent);
-    border-color: var(--color-accent);
+    border-color: transparent;
     color: var(--color-accent-text);
   }
 
   .chip:has(.chip__input:checked):hover {
     background-color: var(--color-accent-hover);
-    border-color: var(--color-accent-hover);
+    border-color: transparent;
   }
 
   .chip:has(.chip__input:focus-visible) {
@@ -1027,6 +1027,48 @@
     inline-size: 100%;
     max-inline-size: 100%;
     overflow-x: auto;
+  }
+
+  /* --- 5. Форми та таблиця адміністрування --- */
+  .form__fieldset {
+    min-inline-size: 0;
+  }
+
+  .form__field {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .form__choices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+  }
+
+  .form__choice {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-s);
+    margin-inline-end: 0;
+  }
+
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .form__actions .button {
+    margin-inline-end: 0;
+  }
+
+  .table-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
   }
 }
 

@@ -33,6 +33,7 @@
     <section aria-labelledby="catalog-table-heading">
         <h2 id="catalog-table-heading">Елементи каталогу</h2>
         <p class="u-measure">На поточному етапі кожне посилання «Редагувати» відкриває навчальну форму редагування для альбому Night Visions.</p>
+        <div class="table-wrap">
         <table class="data-table">
             <caption class="data-table__caption">Перелік музичних альбомів у каталозі</caption>
             <thead>
@@ -54,7 +55,12 @@
                 <td class="data-table__num">2012</td>
                 <td class="data-table__num">11</td>
                 <td>Так</td>
-                <td><a href="./admin-edit.html">Редагувати Night Visions</a></td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html" aria-label="Редагувати Night Visions">Редагувати</a>
+                        <a href="./details.html" aria-label="Переглянути Night Visions">Деталі</a>
+                    </div>
+                </td>
             </tr>
             <tr>
                 <th scope="row">A Head Full of Dreams</th>
@@ -63,7 +69,12 @@
                 <td class="data-table__num">2015</td>
                 <td class="data-table__num">11</td>
                 <td>Так</td>
-                <td><a href="./admin-edit.html">Редагувати A Head Full of Dreams</a></td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html" aria-label="Редагувати A Head Full of Dreams">Редагувати</a>
+                        <a href="./details.html" aria-label="Переглянути A Head Full of Dreams">Деталі</a>
+                    </div>
+                </td>
             </tr>
             <tr>
                 <th scope="row">Evolve</th>
@@ -72,7 +83,12 @@
                 <td class="data-table__num">2017</td>
                 <td class="data-table__num">11</td>
                 <td>Ні</td>
-                <td><a href="./admin-edit.html">Редагувати Evolve</a></td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html" aria-label="Редагувати Evolve">Редагувати</a>
+                        <a href="./details.html" aria-label="Переглянути Evolve">Деталі</a>
+                    </div>
+                </td>
             </tr>
             <tr>
                 <th scope="row">Restart</th>
@@ -81,7 +97,12 @@
                 <td class="data-table__num">2017</td>
                 <td class="data-table__num">16</td>
                 <td>Так</td>
-                <td><a href="./admin-edit.html">Редагувати Restart</a></td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html" aria-label="Редагувати Restart">Редагувати</a>
+                        <a href="./details.html" aria-label="Переглянути Restart">Деталі</a>
+                    </div>
+                </td>
             </tr>
             <tr>
                 <th scope="row">Parachutes</th>
@@ -90,7 +111,12 @@
                 <td class="data-table__num">2000</td>
                 <td class="data-table__num">10</td>
                 <td>Ні</td>
-                <td><a href="./admin-edit.html">Редагувати Parachutes</a></td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html" aria-label="Редагувати Parachutes">Редагувати</a>
+                        <a href="./details.html" aria-label="Переглянути Parachutes">Деталі</a>
+                    </div>
+                </td>
             </tr>
             <tr>
                 <th scope="row">Random Access Memories</th>
@@ -99,10 +125,16 @@
                 <td class="data-table__num">2013</td>
                 <td class="data-table__num">13</td>
                 <td>Так</td>
-                <td><a href="./admin-edit.html">Редагувати Random Access Memories</a></td>
+                <td>
+                    <div class="table-actions">
+                        <a href="./admin-edit.html" aria-label="Редагувати Random Access Memories">Редагувати</a>
+                        <a href="./details.html" aria-label="Переглянути Random Access Memories">Деталі</a>
+                    </div>
+                </td>
             </tr>
             </tbody>
         </table>
+        </div>
     </section>
 
     <section aria-labelledby="add-album-heading">
@@ -188,7 +220,7 @@
                 </p>
             </fieldset>
 
-            <p>
+            <p class="form__actions">
                 <button class="button button--primary" type="submit">Додати</button>
                 <button class="button button--secondary" type="reset">Очистити</button>
             </p>
