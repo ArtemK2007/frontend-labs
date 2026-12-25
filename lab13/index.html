@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог музичних альбомів - Крячко Артем</title>
+    <meta name="description" content="Головна сторінка каталогу музичних альбомів із фільтрацією за жанрами та переходом до детального опису релізів.">
+    <link rel="icon" href="./favicon.ico">
+    <link rel="stylesheet" href="./css/main.css">
+    <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <div class="site-header__brand">
+        <h1 class="site-header__title">Каталог музичних альбомів</h1>
+        <p class="site-header__author">Автор: Крячко Артем Костянтинович, група ІН-41/2</p>
+    </div>
+    <nav class="site-nav" aria-label="Основна навігація">
+        <ul class="site-nav__list">
+            <li class="site-nav__item"><a class="site-nav__link" href="./index.html" aria-current="page">Каталог</a></li>
+            <li class="site-nav__item"><a class="site-nav__link" href="./about.html">Про проєкт</a></li>
+        </ul>
+    </nav>
+    <p class="site-header__favorites" id="favorites-count" aria-live="polite">У вибраному 0 альбомів</p>
+    <form class="site-header__search" action="./index.html" method="get" role="search" aria-label="Швидкий пошук у каталозі">
+        <input class="form__field site-header__search-input" type="search" name="q" placeholder="Пошук альбому..." aria-label="Пошук альбому">
+        <button class="button button--secondary site-header__search-btn" type="submit">Знайти</button>
+    </form>
+</header>
+
+<main>
+    <section id="filters">
+        <h2>Фільтрація та пошук</h2>
+        <form class="filter-form" id="filter-form" action="#" method="GET">
+            <div class="filter-form__group">
+                <label class="filter-form__label" for="filter-search">Пошук за назвою чи виконавцем</label>
+                <input class="form__field filter-form__input" id="filter-search" name="query" type="search" placeholder="Наприклад, Coldplay">
+            </div>
+            <div class="filter-form__group">
+                <label class="filter-form__label" for="filter-sort">Сортування</label>
+                <select class="filter-form__select" id="filter-sort" name="sort">
+                    <option value="title-asc" selected>За назвою (А–Я)</option>
+                    <option value="tracks-asc">Менше треків</option>
+                    <option value="tracks-desc">Більше треків</option>
+                    <option value="date-desc">Спочатку новіші</option>
+                    <option value="date-asc">Спочатку старіші</option>
+                </select>
+            </div>
+            <fieldset class="filter-form__fieldset">
+                <legend class="filter-form__legend">Оберіть жанр</legend>
+                <div class="chips">
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="genre" value="all" checked>
+                        <span>Усі жанри</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="genre" value="alt-rock">
+                        <span>Альтернативний рок</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="genre" value="pop-rock">
+                        <span>Поп-рок</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="genre" value="hip-hop">
+                        <span>Хіп-хоп / Реп</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="genre" value="electronic">
+                        <span>Електронна музика</span>
+                    </label>
+                    <label class="chip">
+                        <input class="chip__input" type="radio" name="genre" value="jazz">
+                        <span>Джаз</span>
+                    </label>
+                </div>
+            </fieldset>
+            <div class="filter-form__actions">
+                <button class="button button--primary" type="submit">Застосувати</button>
+                <button class="button button--secondary" type="reset">Скинути</button>
+            </div>
+        </form>
+    </section>
+
+    <section id="stats" aria-labelledby="stats-heading">
+        <h2 id="stats-heading">Статистика вибірки</h2>
+        <dl class="specs-list stats-list" id="stats-panel">
+            <div class="specs-list__row">
+                <dt>Знайдено альбомів</dt>
+                <dd id="stats-count">—</dd>
+            </div>
+            <div class="specs-list__row">
+                <dt>Середня кількість треків</dt>
+                <dd id="stats-avg-tracks">—</dd>
+            </div>
+            <div class="specs-list__row">
+                <dt>Мін. / макс. треків</dt>
+                <dd id="stats-tracks-range">—</dd>
+            </div>
+            <div class="specs-list__row">
+                <dt>Найстаріший реліз</dt>
+                <dd id="stats-oldest">—</dd>
+            </div>
+            <div class="specs-list__row">
+                <dt>Найновіший реліз</dt>
+                <dd id="stats-newest">—</dd>
+            </div>
+            <div class="specs-list__row">
+                <dt>Є в наявності</dt>
+                <dd id="stats-in-stock">—</dd>
+            </div>
+            <div class="specs-list__row">
+                <dt>Розподіл за жанрами</dt>
+                <dd id="stats-genres">—</dd>
+            </div>
+        </dl>
+    </section>
+
+    <section id="catalog">
+        <h2>Колекція альбомів</h2>
+        <p class="catalog-status" id="catalog-status" role="status"></p>
+        <ul class="catalog-list" id="catalog-list"></ul>
+        <noscript>
+            <p class="catalog-noscript">Для відображення каталогу альбомів потрібен увімкнений JavaScript.</p>
+        </noscript>
+    </section>
+
+    <template id="card-template">
+        <li class="catalog-list__item">
+            <article class="card">
+                <h3 class="card__title"><a class="card__title-link" href="./details.html"></a></h3>
+                <img
+                        class="card__image"
+                        src="./favicon.ico"
+                        alt=""
+                        width="400"
+                        height="400"
+                        sizes="(max-width: 600px) 400px, 800px"
+                        loading="lazy">
+                <p class="card__meta"><strong>Виконавець:</strong> <span class="card__artist"></span></p>
+                <div class="card__tags">
+                    <strong>Жанр:</strong>
+                    <span class="card__badge"></span>
+                    <span class="card__status" hidden>Немає в наявності</span>
+                </div>
+                <div class="card__more">
+                    <button class="button button--secondary card__action card__toggle" type="button" data-action="toggle-description" aria-expanded="false">Показати опис</button>
+                    <p class="card__description" hidden></p>
+                </div>
+                <div class="card__footer">
+                    <span class="card__meta-item"><strong>Рік:</strong> <time class="card__year" datetime="2000-01-01">2000</time></span>
+                    <span class="card__meta-item"><strong>Треків:</strong> <data class="card__numeric card__tracks"></data></span>
+                    <div class="card__actions">
+                        <button class="button button--secondary card__action card__preview" type="button" data-action="play-preview" aria-pressed="false">Прослухати уривок</button>
+                        <button class="button button--secondary card__action card__favorite" type="button" data-action="favorite" aria-pressed="false">У вибране</button>
+                        <a class="card__link" href="./details.html">Детальніше</a>
+                    </div>
+                </div>
+            </article>
+        </li>
+    </template>
+</main>
+
+<footer class="site-footer">
+    <p><a href="./admin.html">Адміністрування каталогу</a></p>
+    <p>&copy; 2026 Крячко Артем Костянтинович (Група ІН-41/2). Усі права захищено.</p>
+    <p>Зв'язок: <a href="mailto:artemkryachko2007@gmail.com">artemkryachko2007@gmail.com</a></p>
+</footer>
+</body>
+</html>
