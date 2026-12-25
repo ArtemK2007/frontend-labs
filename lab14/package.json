@@ -1,0 +1,17 @@
+{
+  "name": "music-albums-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "checks": "tsc && node js/checks.js",
+    "api": "json-server api/db.json --port 3000"
+  },
+  "devDependencies": {
+    "json-server": "1.0.0-beta.15",
+    "typescript": "^7.1.2"
+  }
+}
