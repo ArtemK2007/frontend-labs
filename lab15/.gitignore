@@ -1,0 +1,6 @@
+node_modules/
+screens/
+api/db.json
+*.png
+*.jpg
+*.docx
